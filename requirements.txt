@@ -1,0 +1,19 @@
+# Web Framework
+fastapi
+uvicorn[standard]
+
+# AI Agents
+openai-agents
+
+# ML & Embeddings
+sentence-transformers
+torch
+numpy
+
+# Data Processing
+pydantic
+python-dotenv
+
+# HTTP
+httpx
+openai

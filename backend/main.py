@@ -34,14 +34,14 @@ if __name__ == "__main__":
         else:
             print(f"No .txt files found in '{documents_folder}' folder")
 
-    # 2. Process YouTube comments
-    youtube_folder = os.path.join("Google Takeout", "Youtube")
+    # # 2. Process YouTube comments
+    # youtube_folder = os.path.join("Google Takeout", "Youtube")
     
-    if os.path.exists(youtube_folder):
-        vectorizer.vectorize_youtube_folder(youtube_folder)
-    else:
-        print(f"\n⏭️  YouTube folder not found: {youtube_folder}")
-        print("   (This is optional - will process if available)")
+    # if os.path.exists(youtube_folder):
+    #     vectorizer.vectorize_youtube_folder(youtube_folder)
+    # else:
+    #     print(f"\n⏭️  YouTube folder not found: {youtube_folder}")
+    #     print("   (This is optional - will process if available)")
     
     # Show database info
     vectorizer.get_database_info()

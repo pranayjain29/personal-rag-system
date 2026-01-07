@@ -1,50 +1,40 @@
-# Environment variables (contains API keys)
-.env
-.env.local
-.env.*.local
-
-# Personal documents and data
-Documents/
-Google Takeout/
-
-# Generated output files
-Output.md
-retrieved_context.md
-
-# Vector database (can be large)
-Vectorized Database/
-
-# Python cache
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
-
-# Virtual environment
-venv/
 env/
+venv/
 ENV/
 .venv
 
-# IDE settings
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-*~
 
-# OS files
+# OS
 .DS_Store
 Thumbs.db
 
-# Jupyter Notebook
-.ipynb_checkpoints
+# Logs
+*.log
 
-# pytest
-.pytest_cache/
+# # Vector database (will be regenerated)
+# backend/Vectorized Database/*.pkl
 
-# MyPy
-.mypy_cache/
-.dmypy.json
-dmypy.json
+# Model cache
+.cache/
+models/
+
+# Documents (keep structure, ignore content if sensitive)
+# documents/*.txt
+Documents/
+Google Takeout/

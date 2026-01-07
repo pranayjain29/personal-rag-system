@@ -303,7 +303,7 @@ class DocumentVectorizer:
         return True
 
     def vectorize_youtube_folder(self, youtube_folder):
-        """Vectorize all YouTube data (comments + watch history)"""
+        """Vectorize all YouTube comments"""
         
         # Process comments
         comments_folder = os.path.join(youtube_folder, "comments")
@@ -318,20 +318,6 @@ class DocumentVectorizer:
                 print(f"\n📹 Found {len(csv_files)} YouTube comment files")
                 for csv_file in csv_files:
                     self.vectorize_youtube_comments(csv_file)
-        
-        # Process watch history
-        history_folder = os.path.join(youtube_folder, "history")
-        if os.path.exists(history_folder):
-            html_files = [
-                os.path.join(history_folder, f)
-                for f in os.listdir(history_folder)
-                if f.endswith('.html') and 'watch-history' in f.lower()
-            ]
-            
-            if html_files:
-                print(f"\n📺 Found {len(html_files)} YouTube watch history files")
-                for html_file in html_files:
-                    self.vectorize_youtube_watch_history(html_file)
 
     
     # ============================================================================

@@ -1,0 +1,20 @@
+{
+  "Documents\\LLM_outlook.txt": {
+    "hash": "654be7837982ff80d5ce948ad45962b0",
+    "last_processed": "2026-01-04T11:57:33.141469",
+    "num_chunks": 17,
+    "source_type": "text_document"
+  },
+  "Documents\\personal_blog.txt": {
+    "hash": "2388f4b60edbfac47d21d4d9b4bb6ba2",
+    "last_processed": "2026-01-04T11:57:44.852859",
+    "num_chunks": 14,
+    "source_type": "text_document"
+  },
+  "Documents\\resume.txt": {
+    "hash": "c854bd947ee2775f970a1e21a42cbf07",
+    "last_processed": "2026-01-04T11:57:53.922232",
+    "num_chunks": 11,
+    "source_type": "text_document"
+  }
+}

@@ -8,11 +8,11 @@ import pickle
 import os
 from openai import AsyncOpenAI
 from dotenv import load_dotenv
-from agents import Agent, Runner, trace, function_tool
+from agents import Agent, Runner, trace, function_tool, handoff
 from agents.models.openai_chatcompletions import OpenAIChatCompletionsModel
 from openai.types.responses import ResponseTextDeltaEvent
 from datetime import datetime
-from context import system_prompt
+from context import *
 from sentence_transformers import CrossEncoder
 
 class RAGRetriever:
@@ -20,6 +20,10 @@ class RAGRetriever:
         self.db_folder = db_folder
         self.top_k = top_k
         self.model = SentenceTransformer('BAAI/bge-m3')
+
+        # Get absolute path to database (relative to query_rag.py location)
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        self.db_folder = os.path.join(script_dir, db_folder)
         
         # Load database
         self.db_path = os.path.join(self.db_folder, "vector_db.pkl")
@@ -133,7 +137,7 @@ class RAGAgent:
         )
         
         self.model = OpenAIChatCompletionsModel(
-            model="gemini-2.5-flash", 
+            model="gemini-3-flash-preview", 
             openai_client=self.gemini_client
         )
         
@@ -158,13 +162,15 @@ class RAGAgent:
         
         # Build context
         context = self.build_context(user_query, retrieved_chunks)
-        
+
         # Create agent with context
         agent = Agent(
             name="Personal RAG",
             instructions=context,
             model=self.model
         )
+
+        
         
         # Get response
         print("\n🤖 Generating AI response...")
@@ -199,7 +205,9 @@ async def main():
     
     # Query examples
     queries = [
-        "Which project I worked on Quickbooks data source?"
+        "Where does he work?",
+        "What does he do?",
+        "Tell me about his skills."
     ]
     
     for query in queries:
